@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Lisbon homes with EstateNova. Browse properties, discover neighbourhoods on the map and preview a viewing request.">
+  <meta name="theme-color" content="#183c35">
+  <title>EstateNova — Find your place in Lisbon</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#properties">Skip to properties</a>
+  <header class="site-header" id="home">
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="EstateNova home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Estate<span>Nova</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#properties" data-nav="buy">Buy</a>
+        <a href="#properties" data-nav="rent">Rent</a>
+        <a href="#properties" data-nav="all">Explore Lisbon</a>
+      </nav>
+      <button class="saved-button" id="saved-button" type="button" aria-pressed="false"><span data-icon="heart"></span> <span>Saved</span> <span id="saved-count" class="count">0</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="tiny-line"></span> LISBON · PORTUGAL</p>
+        <h1 id="hero-title">A place to call<br>your own.</h1>
+        <p>Discover thoughtfully selected homes, from the historic streets of Alfama to the city's vibrant waterfront.</p>
+        <a href="#properties" id="explore" class="primary">Explore properties <span data-icon="down"></span></a>
+      </div>
+      <div class="hero-image"><img src="assets/hero.webp" alt="Sunlit Lisbon buildings and terrace overlooking the Tagus"><div class="hero-caption"><span data-icon="pin"></span> Discover Lisbon, one home at a time.</div></div>
+    </section>
+    <section class="search-section shell" aria-label="Search properties">
+      <form class="search-panel" id="filter-form">
+        <div class="search-mode" role="group" aria-label="Listing purpose">
+          <button type="button" class="mode active" data-mode="all" aria-pressed="true">All homes</button>
+          <button type="button" class="mode" data-mode="buy" aria-pressed="false">Buy</button>
+          <button type="button" class="mode" data-mode="rent" aria-pressed="false">Rent</button>
+        </div>
+        <div class="search-fields">
+          <label class="field"><span data-icon="pin"></span><span><span class="field-label">Neighbourhood</span><select id="area" aria-label="Neighbourhood"><option value="">All Lisbon</option><option>Chiado</option><option>Alfama</option><option>Estrela</option><option>Parque das Nações</option><option>Príncipe Real</option><option>Avenidas Novas</option><option>Santos</option><option>Campo de Ourique</option></select></span></label>
+          <label class="field"><span data-icon="home"></span><span><span class="field-label">Property type</span><select id="type" aria-label="Property type"><option value="">Any type</option><option>Apartment</option><option>Townhouse</option><option>Loft</option></select></span></label>
+          <label class="field"><span data-icon="wallet"></span><span><span class="field-label">Price range</span><select id="budget" aria-label="Maximum price"><option value="">Any budget</option></select></span></label>
+          <label class="field"><span data-icon="bed"></span><span><span class="field-label">Bedrooms</span><select id="beds" aria-label="Minimum bedrooms"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></span></label>
+          <button type="submit" class="primary search-submit"><span data-icon="search"></span> Search</button>
+        </div>
+      </form>
+    </section>
+    <section id="properties" class="shell properties-section">
+      <div class="section-head">
+        <div><p class="eyebrow">FIND A HOME</p><h2>Explore the city</h2><p>Find the right property in a neighbourhood you love.</p></div>
+        <div class="view-switch" role="group" aria-label="Results layout"><button type="button" id="list-view" aria-pressed="false"><span data-icon="grid"></span> List</button><button type="button" id="map-view" class="active" aria-pressed="true"><span data-icon="map"></span> Map &amp; list</button></div>
+      </div>
+      <div class="results-bar">
+        <p id="results-count" role="status" aria-live="polite"></p>
+        <div class="results-options"><button type="button" id="clear" class="text-btn" hidden>Clear filters</button><label class="sort-label">Sort by <select id="sort"><option value="featured">Featured</option><option value="price-low">Price: Low to high</option><option value="price-high">Price: High to low</option><option value="size">Largest area</option></select></label></div>
+      </div>
+      <div id="results-layout" class="results-layout">
+        <div id="property-list" class="property-grid"></div>
+        <aside id="map-panel" class="map-panel" aria-label="Interactive neighbourhood map">
+          <div class="map-heading"><div><strong>Explore Lisbon</strong><small>Choose a price marker to view a home.</small></div><span class="map-key"><span></span> Available homes</span></div>
+          <div class="map-window" id="map-window">
+            <div class="map-world" id="map-world"><canvas id="map-canvas" width="1000" height="920" aria-hidden="true"></canvas><div id="map-pins" class="map-pins"></div></div>
+            <div class="map-controls"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button" aria-label="Reset map view"><span data-icon="locate"></span></button></div>
+            <div id="map-popup" class="map-popup" hidden></div>
+            <span class="map-notice">Illustrative neighbourhood map · Not for navigation</span>
+          </div>
+          <div class="map-footer">Approximate locations in Lisbon. Use + and − to zoom, then drag to move.</div>
+        </aside>
+      </div>
+    </section>
+    <section class="contact-strip shell"><div><span class="eyebrow">YOUR NEXT CHAPTER</span><h2>Find a home that feels like you.</h2><p>Choose a listing to explore its details or preview a viewing request.</p></div><a class="secondary" href="#properties" data-reset>Browse all homes</a></section>
+  </main>
+  <footer><div class="shell footer-main"><div><a class="brand footer-brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i></span>EstateNova</a><p>Homes worth discovering.</p></div><div class="footer-links"><a href="#properties" data-nav="buy">Buy a home</a><a href="#properties" data-nav="rent">Rent a home</a><button type="button" id="footer-saved">Saved properties</button></div><p class="footnote">Website example. Listings, images, prices and specifications are illustrative. No property enquiries are sent to an agency.</p></div></footer>
+  <dialog id="detail-dialog" aria-labelledby="detail-title" class="dialog"><div id="detail-body"></div></dialog>
+  <dialog id="request-dialog" aria-labelledby="request-title" class="dialog request-dialog"><div id="request-body"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
